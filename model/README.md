@@ -1,7 +1,6 @@
 # Portfolio homepage model and independent review
 
-The model owns only the opening copy, projects link and blog link in the existing Summary.
-The projector updates that marked block without changing the site layout.
+The model owns the tagline, opening copy, footer links for GitHub and the blog, and the three selected-work buffers. The projector updates the marked tagline, Summary, work and footer-link blocks without changing the site layout. The terminal chrome and keyboard handling are presentation, not separate models. Without JavaScript the three work sections remain readable in order.
 
 ```sh
 node scripts/project-homepage.mjs --write
@@ -21,8 +20,7 @@ node scripts/review-homepage.mjs <baseline-model-commit-sha> /tmp/portfolio-revi
 
 Repeat with a final `pages-source` argument and a different output path to
 serve exact Git-tracked homepage files (matching the current Pages source
-behaviour) instead of the Vite build. The previous source used a bare CSS
-path that failed the locked Vite build; the candidate uses a relative path.
+behaviour) instead of the Vite build. The marked content is regenerated the same way for both modes.
 
 The runner serves the built homepage on loopback, blocks external requests, and
 compares desktop/mobile observations with literals in the independently authored
@@ -31,6 +29,6 @@ GitHub availability. No login, DNS check, production traffic or deployment is
 part of this test. Evidence identifies the exact commit and model and suite bytes.
 
 Negative control: in a disposable checkout add
-`.summary-projects { display: none !important; }` to the stylesheet, commit
+`#profile-blog { display: none !important; }` to the stylesheet, commit
 locally, and rerun. The projection check succeeds and desktop copy still
-matches, but the mobile scenario diverges. Do not publish the fault commit.
+matches, but the mobile Blog scenario diverges. Do not publish the fault commit.
