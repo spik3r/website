@@ -11,34 +11,73 @@
         "width": 1440,
         "height": 900
       },
-      "contains": "builds web applications and backend services"
+      "contains": "test applications for vulnerabilities, both at work and through independent bug bounty research"
     },
     {
       "id": "mobile-projects",
-      "title": "Mobile readers can reach public projects from the summary",
-      "given": "The homepage is open at a phone viewport with the menu collapsed",
-      "when": "I look for a projects link within the Summary",
+      "title": "Mobile readers can reach GitHub from the footer",
+      "given": "The homepage is open at a phone viewport",
+      "when": "I look for a GitHub link in the footer navigation",
       "kind": "link",
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "name": "Explore my projects on GitHub",
+      "name": "GitHub",
       "href": "https://github.com/spik3r"
     },
     {
       "id": "mobile-blog",
-      "title": "Mobile readers can open the blog with the keyboard",
-      "given": "The homepage is open at phone width and the menu is collapsed",
-      "when": "I focus the Blog link in the Summary and press Enter",
+      "title": "Mobile readers can open the blog from the footer with the keyboard",
+      "given": "The homepage is open at phone width",
+      "when": "I Tab to the Blog link in the footer navigation and press Enter",
       "kind": "link",
       "viewport": {
         "width": 390,
         "height": 844
       },
-      "name": "Read my blog",
+      "name": "Blog",
       "href": "https://blog.kaitait.com/",
       "keyboard": true
+    },
+    {
+      "id": "mobile-work-tabs",
+      "title": "Mobile readers can tap into application security experience",
+      "given": "The homepage is open at phone width",
+      "when": "I tap the AppSec tab in the workspace",
+      "kind": "work",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "name": "AppSec",
+      "contains": "Application security & vulnerability management"
+    },
+    {
+      "id": "desktop-terminal-prefix",
+      "title": "Keyboard readers can switch buffers with the tmux prefix",
+      "given": "The homepage is open at desktop width and the terminal is attached",
+      "when": "I Tab to the active Development tab and press Ctrl+B followed by n",
+      "kind": "work",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "name": "Platform",
+      "contains": "Platform engineering",
+      "keyboard": true
+    },
+    {
+      "id": "tagline-under-name",
+      "title": "The new tagline appears beneath the name on a phone",
+      "given": "The homepage is open at phone width",
+      "when": "I read below Kai Tait’s name",
+      "kind": "tagline",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "contains": "Introducer of bugs | Murphy’s law enthusiast"
     }
   ]
 }

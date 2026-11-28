@@ -1,12 +1,45 @@
 {
-  "version": "portfolio-home/v1",
-  "summaryIntro": "I’m a software engineer who builds web applications and backend services. I care about clean code, good tests and making software easier to ship and maintain.",
+  "version": "portfolio-home/v3",
+  "tagline": "Introducer of bugs | Murphy’s law enthusiast",
+  "summaryIntro": "I’m a software and platform engineer. I build web apps and backend services and help teams ship them reliably, from cloud infrastructure to delivery pipelines. I also test applications for vulnerabilities, both at work and through independent bug bounty research.",
   "projectsLink": {
-    "label": "Explore my projects on GitHub",
+    "label": "GitHub",
     "href": "https://github.com/spik3r"
   },
   "blogLink": {
-    "label": "Read my blog",
+    "label": "Blog",
     "href": "https://blog.kaitait.com/"
-  }
+  },
+  "work": [
+    {
+      "id": "development",
+      "tab": "Development",
+      "heading": "Software development",
+      "intro": "I’ve built web apps and backend services, taking ideas from planning and implementation through to testing, release and support.",
+      "items": [
+        "Build and maintain features across the front end and back end.",
+        "Make services easier to integrate with, test and change."
+      ]
+    },
+    {
+      "id": "platform",
+      "tab": "Platform",
+      "heading": "Platform engineering",
+      "intro": "I’ve worked on the infrastructure and delivery workflows that help teams ship reliably and run their software in production.",
+      "items": [
+        "Automate builds, tests and deployments so releases are repeatable.",
+        "Make production issues easier to spot, investigate and resolve."
+      ]
+    },
+    {
+      "id": "appsec",
+      "tab": "AppSec",
+      "heading": "Application security & vulnerability management",
+      "intro": "I test applications for security weaknesses and work with engineering and security teams to turn findings into fixes.",
+      "items": [
+        "Validate findings, explain the impact and help prioritise fixes.",
+        "Follow findings through remediation and verify fixes. I also do independent bug bounty research."
+      ]
+    }
+  ]
 }
