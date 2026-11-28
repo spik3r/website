@@ -1,5 +1,8 @@
 {
   "version": "portfolio-home/v1",
-  "summaryIntro": "I’m an enthusiastic Software Engineer with more than 7 years’ of development experience, a passion for coding as well as strong opinions around development practices, testing and clean code. Most recently I’ve been working on web-development (React & NodeJS) .",
-  "projectsLink": null
+  "summaryIntro": "I’m a software engineer who builds web applications and backend services. I care about clean code, good tests and making software easier to ship and maintain.",
+  "projectsLink": {
+    "label": "Explore my projects on GitHub",
+    "href": "https://github.com/spik3r"
+  }
 }
