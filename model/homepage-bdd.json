@@ -7,7 +7,10 @@
       "given": "The homepage is open at a desktop viewport",
       "when": "I read the Summary",
       "kind": "intro",
-      "viewport": { "width": 1440, "height": 900 },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
       "contains": "builds web applications and backend services"
     },
     {
@@ -16,9 +19,26 @@
       "given": "The homepage is open at a phone viewport with the menu collapsed",
       "when": "I look for a projects link within the Summary",
       "kind": "link",
-      "viewport": { "width": 390, "height": 844 },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
       "name": "Explore my projects on GitHub",
       "href": "https://github.com/spik3r"
+    },
+    {
+      "id": "mobile-blog",
+      "title": "Mobile readers can open the blog with the keyboard",
+      "given": "The homepage is open at phone width and the menu is collapsed",
+      "when": "I focus the Blog link in the Summary and press Enter",
+      "kind": "link",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "name": "Read my blog",
+      "href": "https://spik3r.github.io/blog/",
+      "keyboard": true
     }
   ]
 }

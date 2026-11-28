@@ -1,6 +1,6 @@
 # Portfolio homepage model and independent review
 
-The model owns only the opening copy and projects link in the existing Summary.
+The model owns only the opening copy, projects link and blog link in the existing Summary.
 The projector updates that marked block without changing the site layout.
 
 ```sh
@@ -26,7 +26,7 @@ path that failed the locked Vite build; the candidate uses a relative path.
 
 The runner serves the built homepage on loopback, blocks external requests, and
 compares desktop/mobile observations with literals in the independently authored
-BDD suite. It checks the projects link's visible presence and destination, not
+BDD suite. It checks the links' visible presence and destinations, including Enter activation for the Blog link, not
 GitHub availability. No login, DNS check, production traffic or deployment is
 part of this test. Evidence identifies the exact commit and model and suite bytes.
 

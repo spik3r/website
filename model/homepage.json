@@ -4,5 +4,9 @@
   "projectsLink": {
     "label": "Explore my projects on GitHub",
     "href": "https://github.com/spik3r"
+  },
+  "blogLink": {
+    "label": "Read my blog",
+    "href": "https://spik3r.github.io/blog/"
   }
 }

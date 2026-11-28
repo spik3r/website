@@ -18,7 +18,7 @@ const revision = (label) => ({ label, sha256: hash(git("show", label + ":" + mod
 const suite = git("show", sha + ":" + source);
 const { version, scenarios } = JSON.parse(suite);
 if (version !== "portfolio-home-bdd/v1") throw new Error("Unsupported scenario suite");
-const introChange = "summary-intro", linkChange = "projects-link";
+const introChange = "summary-intro", linkChange = "projects-link", blogChange = "blog-link";
 const packet = {
   formatVersion: "foundry-review-evidence/v1",
   title: "Kai Tait portfolio homepage review (" + mode + ")",
@@ -27,13 +27,14 @@ const packet = {
   changes: [
     { id: introChange, statement: "Replace the date-sensitive opening copy with an evergreen engineering summary", source: model + " #summaryIntro" },
     { id: linkChange, statement: "Offer a named projects link directly in the Summary", source: model + " #projectsLink" },
+    { id: blogChange, statement: "Make the verified public blog reachable from the Summary", source: model + " #blogLink" },
   ],
   requirements: [],
-  scenarios: scenarios.map(({ id, title, given, when, kind, contains, name, href }) => {
+  scenarios: scenarios.map(({ id, title, given, when, kind, contains, name, href, keyboard }) => {
     const then = kind === "intro" ? `The visible summary contains “${contains}”`
-      : `Exactly one visible “${name}” link in the summary points to ${href} with the menu closed`;
+      : `Exactly one visible “${name}” link in the summary points to ${href} with the menu closed` + (keyboard ? "; Enter opens that address" : "");
     return { id, title, given, when, then, expected: then, observed: "", status: "not-run",
-      source: source + " #" + id, changeIds: [kind === "intro" ? introChange : linkChange], requirementIds: [] };
+      source: source + " #" + id, changeIds: [kind === "intro" ? introChange : keyboard ? blogChange : linkChange], requirementIds: [] };
   }),
 };
 let browser, server, rawDir;
@@ -64,7 +65,16 @@ try {
   for (const [i, scenario] of scenarios.entries()) {
     const row = packet.scenarios[i];
     const page = await browser.newPage({ viewport: scenario.viewport, serviceWorkers: "block" });
-    await page.route("**/*", (route) => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+    let externalNavigation;
+    await page.route("**/*", (route) => {
+      const request = route.request();
+      if (new URL(request.url()).origin === origin) return route.continue();
+      if (request.isNavigationRequest()) {
+        externalNavigation = request.url();
+        return route.fulfill({ status: 200, contentType: "text/plain", body: "External navigation recorded, not fetched" });
+      }
+      return route.abort();
+    });
     try {
       const nav = await page.goto(origin, { waitUntil: "load" });
       if (nav?.status() !== 200) throw new Error("Homepage did not return 200");
@@ -83,7 +93,13 @@ try {
         const visible = count === 1 && await link.isVisible();
         const collapsed = await page.locator(".hamburger-nav [aria-expanded]").getAttribute("aria-expanded") === "false";
         row.observed = `Links: ${count}; visible: ${visible}; href: ${href}; menu collapsed: ${collapsed}`;
-        if (!visible || href !== scenario.href || !collapsed) throw new Error("Projects link was unavailable or had the wrong destination");
+        if (!visible || href !== scenario.href || !collapsed) throw new Error("Summary link was unavailable or had the wrong destination");
+        if (scenario.keyboard) {
+          await link.focus();
+          await Promise.all([page.waitForURL(scenario.href, { timeout: 3000 }), page.keyboard.press("Enter")]);
+          row.observed += "; keyboard navigation: " + externalNavigation;
+          if (externalNavigation !== scenario.href) throw new Error("Enter did not open the expected destination");
+        }
       } else throw new Error("Unknown scenario kind: " + scenario.kind);
       row.status = "matching";
     } catch (error) {
