@@ -25,15 +25,43 @@ and icon links.
 
 ## Preview both output modes
 
-Use a clean committed checkout. Install Vite from the lockfile for build mode.
-Supply local Playwright and Chromium locations via `PLAYWRIGHT_MODULE` and
-`CHROMIUM_EXECUTABLE`, then run the observed acceptance checks:
+Start from a clean, committed checkout with the baseline below in Git history.
+
+**Both modes** use Node.js, the Playwright JavaScript package and a compatible
+local Chromium. Replace these example paths with the module entry point and
+browser executable. Stop if either check fails:
+
+```sh
+export PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs
+export CHROMIUM_EXECUTABLE=/absolute/path/to/chromium
+node --input-type=module -e '
+  const { chromium } = await import(process.env.PLAYWRIGHT_MODULE)
+  console.log(chromium.name())
+'
+"$CHROMIUM_EXECUTABLE" --version
+```
+
+**Vite only:** use Corepack to install Vite from `yarn.lock`. Skip this step
+for `pages-source`, which previews the committed files without a build.
+
+```sh
+corepack yarn@1.22.22 install --frozen-lockfile
+```
+
+Create a fresh directory outside the checkout each time. Run either or both
+checks and record each exit status separately:
 
 ```sh
 baseline=bbdf6bf7d07bc53a5731786c34ffe621edf79ca7
-node scripts/review-homepage.mjs "$baseline" /tmp/home-pages.json pages-source
-node scripts/review-homepage.mjs "$baseline" /tmp/home-vite.json vite
+out=$(mktemp -d /tmp/home-review.XXXXXXXX)
+echo "${out:?could not create output directory}"
+node scripts/review-homepage.mjs "$baseline" "${out:?}/pages-source.json" pages-source
+node scripts/review-homepage.mjs "$baseline" "${out:?}/vite.json" vite
 ```
+
+A setup failure can leave no file or only `not-run` scenarios. Neither is a
+browser result. Check the new JSON for the expected `observationRevision`
+and each scenario’s status.
 
 Build mode uses the custom domain’s root as its base so Vite bundles resolve
 from both `/` and `/legacy/`. It does not publish or test hosted Pages.
